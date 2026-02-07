@@ -6,7 +6,7 @@ import { ArrowRight, Sparkles, Layout, PenTool, CheckCircle2 } from 'lucide-reac
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const perfumeImage = PlaceHolderImages.find(img => img.id === 'perfume-ad')?.imageUrl || "https://picsum.photos/seed/perfume/800/800";
+  const perfumeImage = PlaceHolderImages.find(img => img.id === 'perfume-ad')?.imageUrl || "https://picsum.photos/seed/perfume-spray-1/800/800";
 
   return (
     <div className="flex flex-col min-h-screen bg-background overflow-hidden">
