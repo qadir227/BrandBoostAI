@@ -1,9 +1,13 @@
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Sparkles, Layout, PenTool, CheckCircle2, Play } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
+  const perfumeImage = PlaceHolderImages.find(img => img.id === 'perfume-ad')?.imageUrl || "https://picsum.photos/seed/perfume/800/800";
+
   return (
     <div className="flex flex-col min-h-screen bg-background overflow-hidden">
       {/* Navigation */}
@@ -70,16 +74,13 @@ export default function Home() {
             <div className="relative group">
                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
                <div className="relative bg-white border rounded-2xl shadow-2xl overflow-hidden aspect-video lg:aspect-square flex items-center justify-center">
-                  <video 
-                    autoPlay 
-                    muted 
-                    loop 
-                    playsInline
-                    className="object-cover w-full h-full opacity-90"
-                  >
-                    <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-spraying-perfume-on-her-neck-34448-large.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
+                  <Image 
+                    src={perfumeImage}
+                    alt="Perfume advertisement preview"
+                    fill
+                    className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                    data-ai-hint="woman perfume"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                       <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center group-hover:scale-110 transition-transform cursor-pointer">
