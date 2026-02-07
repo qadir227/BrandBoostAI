@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract blue and cyan digital connection background",
+      "imageUrl": "https://picsum.photos/seed/brandboost1/1200/800",
+      "imageHint": "abstract digital"
+    },
+    {
+      "id": "dashboard-preview",
+      "description": "Modern workspace with digital devices",
+      "imageUrl": "https://picsum.photos/seed/brandboost2/800/600",
+      "imageHint": "modern workspace"
+    },
+    {
+      "id": "social-mockup",
+      "description": "Person holding a smartphone with social media icons",
+      "imageUrl": "https://picsum.photos/seed/brandboost3/600/400",
+      "imageHint": "smartphone social"
+    }
+  ]
+}
