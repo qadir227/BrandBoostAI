@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles, Layout, PenTool, CheckCircle2, Play } from 'lucide-react';
+import { ArrowRight, Sparkles, Layout, PenTool, CheckCircle2 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
@@ -78,20 +78,15 @@ export default function Home() {
                     src={perfumeImage}
                     alt="Perfume advertisement preview"
                     fill
-                    className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     data-ai-hint="woman perfume"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                      <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center group-hover:scale-110 transition-transform cursor-pointer">
-                        <Play className="w-8 h-8 text-white fill-white ml-1" />
-                      </div>
-                    </div>
                     <div className="space-y-1">
                       <p className="text-xl font-headline font-semibold italic">"Generate a premium social ad for our new fragrance..."</p>
                       <p className="text-sm opacity-80 mt-2 flex items-center gap-2">
                         <Sparkles className="w-4 h-4 text-accent" />
-                        High-Fidelity AI Video Ready
+                        Brand-Aware Post Ready
                       </p>
                     </div>
                   </div>
