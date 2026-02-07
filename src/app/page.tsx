@@ -1,4 +1,3 @@
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -78,6 +77,7 @@ export default function Home() {
                     src={perfumeImage}
                     alt="Perfume advertisement preview"
                     fill
+                    unoptimized
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     data-ai-hint="woman perfume"
                   />
