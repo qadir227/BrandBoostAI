@@ -1,4 +1,3 @@
-
 {
   "placeholderImages": [
     {
@@ -21,8 +20,8 @@
     },
     {
       "id": "perfume-ad",
-      "description": "Woman with red-brown hair in a white dress spraying perfume on her neck against a dark background",
-      "imageUrl": "https://picsum.photos/seed/perfume-spray-1/800/800",
+      "description": "High-fidelity brand-aware perfume advertisement",
+      "imageUrl": "https://6000-firebase-studio-1770492935505.cluster-cd3bsnf6r5bemwki2bxljme5as.cloudworkstations.dev/capra/attachedImages/1ea6b89e-f0d3-4ca2-a1c9-cb73da0290df/image_d16c793e-2577-4beb-9be0-c028dbeb883d.png",
       "imageHint": "woman perfume"
     }
   ]

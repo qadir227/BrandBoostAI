@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: '6000-firebase-studio-1770492935505.cluster-cd3bsnf6r5bemwki2bxljme5as.cloudworkstations.dev',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
