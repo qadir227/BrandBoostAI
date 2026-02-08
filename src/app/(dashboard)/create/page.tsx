@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -21,7 +20,9 @@ import {
   RefreshCcw, 
   MessageSquare,
   Image as ImageIcon,
-  Edit3
+  Edit3,
+  Globe,
+  X
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -32,8 +33,7 @@ export default function CreatePage() {
   const [isImproving, setIsImproving] = useState(false);
   const [step, setStep] = useState(1); // 1: Form, 2: Variations
   
-  const [variations, setVariations] = useState<GeneratePostVariationsOutput>([]);
-  const [selectedVariationIndex, setSelectedVariationIndex] = useState<number | null>(null);
+  const [variation, setVariation] = useState<GeneratePostVariationsOutput | null>(null);
   const [feedback, setFeedback] = useState('');
 
   const [form, setForm] = useState({
@@ -51,35 +51,30 @@ export default function CreatePage() {
 
     setIsGenerating(true);
     try {
-      // Step 1: Initial variations
-      const rawVariations = await generatePostVariations({
+      // Step 1: Initial variation
+      const rawVariation = await generatePostVariations({
         ...form as any,
         brandVoice: 'Dynamic, professional but approachable, uses modern tech lingo, energetic emojis.',
         visualIdentityCues: 'Vibrant blue accents, clean white backgrounds, high-quality professional photography with tech overlays.'
       });
 
-      // Step 2: Agentic Self-Feedback Loop for the first couple of variations
-      // To simulate agentic behavior without making the user wait forever, we process the variations
-      const improvedVariations = await Promise.all(
-        rawVariations.map(async (v) => {
-          const feedbackRes = await selfFeedbackLoop({
-            postText: v.caption,
-            backgroundImageDataUri: '', // Descriptions only for now
-            brandVoice: 'Dynamic, professional but approachable',
-            brandVisuals: 'Vibrant blue accents',
-            platform: v.platform
-          });
-          return {
-            ...v,
-            caption: feedbackRes.improvedPostText
-          };
-        })
-      );
+      // Step 2: Agentic Self-Feedback Loop
+      const feedbackRes = await selfFeedbackLoop({
+        postText: rawVariation.caption,
+        backgroundImageDataUri: '', // Descriptions only for now
+        brandVoice: 'Dynamic, professional but approachable',
+        brandVisuals: 'Vibrant blue accents',
+        platform: (rawVariation.platform.includes('Instagram') ? 'Instagram' : 'LinkedIn') as any
+      });
 
-      setVariations(improvedVariations);
+      setVariation({
+        ...rawVariation,
+        caption: feedbackRes.improvedPostText
+      });
       setStep(2);
-      toast({ title: "Posts Ready", description: "Our agent has reviewed and improved your posts." });
+      toast({ title: "Post Ready", description: "Our agent has reviewed and improved your post for all platforms." });
     } catch (error) {
+      console.error(error);
       toast({ title: "Generation Failed", variant: "destructive" });
     } finally {
       setIsGenerating(false);
@@ -87,23 +82,20 @@ export default function CreatePage() {
   }
 
   async function handleImprove() {
-    if (selectedVariationIndex === null || !feedback) return;
+    if (!variation || !feedback) return;
     
     setIsImproving(true);
     try {
-      const selected = variations[selectedVariationIndex];
       const result = await improvePost({
-        basePost: selected.caption,
+        basePost: variation.caption,
         userEdits: feedback
       });
       
-      const newVariations = [...variations];
-      newVariations[selectedVariationIndex] = {
-        ...selected,
+      setVariation({
+        ...variation,
         caption: result.improvedPost
-      };
+      });
       
-      setVariations(newVariations);
       setFeedback('');
       toast({ title: "Post Improved", description: "AI has applied your feedback to the selection." });
     } catch (error) {
@@ -196,116 +188,97 @@ export default function CreatePage() {
                 {isGenerating ? (
                   <>
                     <Loader2 className="mr-2 h-6 w-6 animate-spin" />
-                    Agent is Thinking... (3 Cycles)
+                    Agent is Thinking...
                   </>
                 ) : (
-                  <>Generate Brand-Aware Posts <Sparkles className="ml-2 w-5 h-5" /></>
+                  <>Generate Brand-Aware Post <Sparkles className="ml-2 w-5 h-5" /></>
                 )}
               </Button>
             </CardFooter>
           </Card>
         </div>
       ) : (
-        <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="max-w-4xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="flex items-center justify-between">
-            <h2 className="text-3xl font-headline font-bold">Suggested Variations</h2>
+            <h2 className="text-3xl font-headline font-bold">Final Variation</h2>
             <Button variant="outline" onClick={() => setStep(1)} className="rounded-full">
               <RefreshCcw className="w-4 h-4 mr-2" /> Start Over
             </Button>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {variations.map((v, idx) => (
-              <Card 
-                key={idx} 
-                onClick={() => setSelectedVariationIndex(idx)}
-                className={cn(
-                  "cursor-pointer border-2 transition-all hover:shadow-xl rounded-3xl overflow-hidden",
-                  selectedVariationIndex === idx ? "border-primary ring-4 ring-primary/10" : "border-transparent"
-                )}
-              >
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            {variation && (
+              <Card className="border-none shadow-2xl rounded-3xl overflow-hidden bg-white">
                 <div className="aspect-square bg-muted relative group">
                   <img 
-                    src={`https://picsum.photos/seed/${idx + 10}/600/600`} 
+                    src={`https://picsum.photos/seed/${variation.textOverlay.length}/800/800`} 
                     alt="Background Preview" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center p-6 text-center">
-                    <p className="text-white font-headline font-bold text-2xl leading-tight drop-shadow-lg">
-                      {v.textOverlay}
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center p-8 text-center">
+                    <p className="text-white font-headline font-bold text-3xl leading-tight drop-shadow-xl">
+                      {variation.textOverlay}
                     </p>
                   </div>
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full text-[10px] font-bold uppercase tracking-widest text-primary flex items-center gap-1.5 shadow-sm">
-                    {v.platform === 'Instagram' ? <Instagram className="w-3 h-3" /> : <Linkedin className="w-3 h-3" />}
-                    {v.platform}
+                  <div className="absolute top-6 right-6 px-4 py-2 bg-white/95 backdrop-blur rounded-full text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2 shadow-lg">
+                    <Globe className="w-4 h-4" />
+                    {variation.platform}
                   </div>
                 </div>
-                <CardContent className="p-6">
-                  <p className="text-sm line-clamp-4 text-muted-foreground italic leading-relaxed">
-                    "{v.caption}"
+                <CardContent className="p-8 space-y-4">
+                  <div className="flex items-center gap-2 text-accent">
+                    <CheckCircle2 className="w-5 h-5" />
+                    <span className="text-xs font-bold uppercase tracking-wider">AI Reviewed & Optimized</span>
+                  </div>
+                  <p className="text-lg text-muted-foreground italic leading-relaxed">
+                    "{variation.caption}"
                   </p>
                 </CardContent>
-                <CardFooter className="p-4 bg-muted/20 border-t flex justify-between items-center">
-                  <div className="flex gap-1 text-accent">
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span className="text-[10px] font-bold uppercase">AI Reviewed</span>
-                  </div>
-                  {selectedVariationIndex === idx && <CheckCircle2 className="text-primary w-6 h-6 fill-primary-foreground" />}
-                </CardFooter>
               </Card>
-            ))}
-          </div>
+            )}
 
-          {selectedVariationIndex !== null && (
-            <div className="fixed bottom-10 left-1/2 -translate-x-1/2 w-full max-w-3xl px-6 z-50">
-              <Card className="shadow-2xl border-primary/30 rounded-3xl bg-white overflow-hidden animate-in zoom-in duration-300">
-                <CardHeader className="py-4 border-b bg-primary/5 flex flex-row items-center justify-between">
-                  <div>
-                    <CardTitle className="text-lg font-headline">Refine Selection</CardTitle>
-                    <CardDescription>Iteratively improve this post with the agent.</CardDescription>
-                  </div>
-                  <Button variant="ghost" size="icon" onClick={() => setSelectedVariationIndex(null)}>
-                    <X className="w-5 h-5" />
-                  </Button>
+            <div className="space-y-6">
+              <Card className="shadow-xl border-primary/20 rounded-3xl bg-white overflow-hidden">
+                <CardHeader className="py-6 border-b bg-primary/5">
+                  <CardTitle className="text-xl font-headline">Refine with Agent</CardTitle>
+                  <CardDescription>Suggest iterative improvements to this singular post.</CardDescription>
                 </CardHeader>
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex gap-4">
-                    <div className="flex-1 space-y-2">
-                      <Label className="text-xs font-bold text-muted-foreground uppercase">Iterative Edit Request</Label>
-                      <div className="relative">
-                        <Input 
-                          placeholder="e.g. Make the tone more excited and mention 'Team Hack-Nation'." 
-                          className="h-14 pr-12 rounded-2xl border-primary/20"
-                          value={feedback}
-                          onChange={(e) => setFeedback(e.target.value)}
-                        />
-                        <Button 
-                          onClick={handleImprove} 
-                          disabled={isImproving || !feedback}
-                          size="icon" 
-                          className="absolute right-2 top-2 rounded-xl h-10 w-10 shadow-lg shadow-primary/20"
-                        >
-                          {isImproving ? <Loader2 className="w-5 h-5 animate-spin" /> : <RefreshCcw className="w-5 h-5" />}
-                        </Button>
-                      </div>
-                    </div>
+                <CardContent className="p-8 space-y-6">
+                  <div className="space-y-3">
+                    <Label className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Iterative Feedback</Label>
+                    <Textarea 
+                      placeholder="e.g. Make the caption shorter and more punchy. Use more energetic emojis." 
+                      className="min-h-[120px] rounded-2xl border-primary/10 focus-visible:ring-primary text-md"
+                      value={feedback}
+                      onChange={(e) => setFeedback(e.target.value)}
+                    />
                   </div>
+                  <Button 
+                    onClick={handleImprove} 
+                    disabled={isImproving || !feedback}
+                    className="w-full h-14 rounded-2xl font-bold shadow-lg shadow-primary/20"
+                  >
+                    {isImproving ? (
+                      <Loader2 className="w-5 h-5 animate-spin mr-2" />
+                    ) : (
+                      <RefreshCcw className="w-5 h-5 mr-2" />
+                    )}
+                    Apply Feedback
+                  </Button>
                 </CardContent>
-                <CardFooter className="py-4 bg-muted/10 flex justify-between gap-4">
-                   <Button variant="outline" className="flex-1 rounded-xl h-12">
-                     <ImageIcon className="w-4 h-4 mr-2" /> Swap Image
+                <CardFooter className="py-6 bg-muted/10 border-t flex flex-col gap-3">
+                   <Button variant="outline" className="w-full rounded-xl h-12">
+                     <ImageIcon className="w-4 h-4 mr-2" /> Swap Background Image
                    </Button>
-                   <Button className="flex-1 rounded-xl h-12 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20">
-                     <CheckCircle2 className="w-4 h-4 mr-2" /> Approve & Export
+                   <Button className="w-full rounded-xl h-12 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20">
+                     <CheckCircle2 className="w-4 h-4 mr-2" /> Approve & Export to Library
                    </Button>
                 </CardFooter>
               </Card>
             </div>
-          )}
+          </div>
         </div>
       )}
     </div>
   );
 }
-
-import { X } from 'lucide-react';
