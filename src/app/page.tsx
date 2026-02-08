@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -5,7 +6,7 @@ import { ArrowRight, Sparkles, Layout, PenTool, CheckCircle2 } from 'lucide-reac
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const perfumeImage = PlaceHolderImages.find(img => img.id === 'perfume-ad')?.imageUrl || "https://picsum.photos/seed/perfume-spray-1/800/800";
+  const heroImage = PlaceHolderImages.find(img => img.id === 'perfume-ad')?.imageUrl || "https://picsum.photos/seed/brandboost-hero-new/800/800";
 
   return (
     <div className="flex flex-col min-h-screen bg-background overflow-hidden">
@@ -74,16 +75,16 @@ export default function Home() {
                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
                <div className="relative bg-white border rounded-2xl shadow-2xl overflow-hidden aspect-video lg:aspect-square flex items-center justify-center">
                   <Image 
-                    src={perfumeImage}
-                    alt="Perfume advertisement preview"
+                    src={heroImage}
+                    alt="Social media content preview"
                     fill
                     unoptimized
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    data-ai-hint="woman perfume"
+                    data-ai-hint="social media"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
                     <div className="space-y-1">
-                      <p className="text-xl font-headline font-semibold italic">"Generate a premium social ad for our new fragrance..."</p>
+                      <p className="text-xl font-headline font-semibold italic">"Generate a high-impact social campaign for our mission..."</p>
                       <p className="text-sm opacity-80 mt-2 flex items-center gap-2">
                         <Sparkles className="w-4 h-4 text-accent" />
                         Brand-Aware Post Ready

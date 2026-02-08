@@ -20,9 +20,9 @@
     },
     {
       "id": "perfume-ad",
-      "description": "High-fidelity brand-aware perfume advertisement",
-      "imageUrl": "https://6000-firebase-studio-1770492935505.cluster-cd3bsnf6r5bemwki2bxljme5as.cloudworkstations.dev/capra/attachedImages/1ea6b89e-f0d3-4ca2-a1c9-cb73da0290df/image_d16c793e-2577-4beb-9be0-c028dbeb883d.png",
-      "imageHint": "woman perfume"
+      "description": "Premium AI social media content generation visual",
+      "imageUrl": "https://images.unsplash.com/photo-1683721003111-070bcc053d8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NzA1MzE0NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social media"
     }
   ]
 }
