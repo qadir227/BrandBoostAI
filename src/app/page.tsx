@@ -6,7 +6,8 @@ import { ArrowRight, Sparkles, Layout, PenTool, CheckCircle2 } from 'lucide-reac
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'perfume-ad')?.imageUrl || "https://picsum.photos/seed/brandboost-hero-new/800/800";
+  const perfumeAd = PlaceHolderImages.find(img => img.id === 'perfume-ad');
+  const heroImage = perfumeAd?.imageUrl || "https://picsum.photos/seed/brandboost-hero-new/800/800";
 
   return (
     <div className="flex flex-col min-h-screen bg-background overflow-hidden">
@@ -79,6 +80,7 @@ export default function Home() {
                     alt="Social media content preview"
                     fill
                     unoptimized
+                    priority
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     data-ai-hint="perfume ad"
                   />
