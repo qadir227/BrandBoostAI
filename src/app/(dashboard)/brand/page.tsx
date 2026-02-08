@@ -17,6 +17,7 @@ import {
   Search,
   Target,
   Info,
+  AlertTriangle,
   Layers
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -151,12 +152,13 @@ export default function BrandPage() {
             </CardContent>
           </Card>
 
-          <div className="p-6 bg-accent/5 rounded-3xl border border-accent/10 flex gap-4">
-             <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
-               <Info className="w-5 h-5 text-accent" />
+          <div className="p-6 bg-yellow-400/20 rounded-3xl border-2 border-red-500/50 flex gap-4 backdrop-blur-sm">
+             <div className="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center shrink-0 shadow-lg shadow-red-500/20">
+               <AlertTriangle className="w-5 h-5 text-white" />
              </div>
-             <p className="text-sm text-accent-foreground/80 leading-relaxed">
-               <strong>Note:</strong> The agent uses integration credentials when available to access protected profile data for deeper analysis.
+             <p className="text-sm text-red-800 leading-relaxed font-medium">
+               <strong className="text-red-900 block mb-1">Important Integration Note:</strong> 
+               The agent uses integration credentials when available to access protected profile data for deeper analysis.
              </p>
           </div>
         </div>
