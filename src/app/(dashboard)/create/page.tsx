@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -17,10 +18,17 @@ import {
   Loader2, 
   CheckCircle2, 
   RefreshCcw, 
-  Globe
+  Globe,
+  Heart,
+  MessageCircle,
+  Share2,
+  Bookmark,
+  MoreHorizontal,
+  Send
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function CreatePage() {
   const { toast } = useToast();
@@ -193,57 +201,118 @@ export default function CreatePage() {
           </Card>
         </div>
       ) : (
-        <div className="max-w-4xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="max-w-6xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="flex items-center justify-between">
-            <h2 className="text-3xl font-headline font-bold">Final Variation</h2>
+            <h2 className="text-3xl font-headline font-bold">Feed Preview</h2>
             <Button variant="outline" onClick={() => setStep(1)} className="rounded-full">
               <RefreshCcw className="w-4 h-4 mr-2" /> Start Over
             </Button>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-10 items-start">
-            {variation && (
-              <Card className="border-none shadow-2xl rounded-3xl overflow-hidden bg-white">
-                <div className="aspect-square bg-muted relative group">
-                  <img 
-                    src={`https://picsum.photos/seed/${variation.textOverlay.length}/800/800`} 
-                    alt="Background Preview" 
-                    className="w-full h-full object-cover transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center p-8 text-center">
-                    <p className="text-white font-headline font-bold text-3xl leading-tight drop-shadow-xl">
-                      {variation.textOverlay}
+          <div className="grid lg:grid-cols-5 gap-10 items-start">
+            {/* Social Post Wall Preview */}
+            <div className="lg:col-span-3">
+              {variation && (
+                <div className="bg-white border shadow-2xl rounded-2xl overflow-hidden">
+                  {/* Header */}
+                  <div className="p-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Avatar className="w-10 h-10 border">
+                        <AvatarImage src="https://picsum.photos/seed/brand/200" />
+                        <AvatarFallback>BB</AvatarFallback>
+                      </Avatar>
+                      <div>
+                        <p className="text-sm font-bold flex items-center gap-1.5">
+                          BrandBoost AI
+                          <CheckCircle2 className="w-3.5 h-3.5 text-primary fill-primary/10" />
+                        </p>
+                        <p className="text-xs text-muted-foreground flex items-center gap-1">
+                          Sponsored • <Globe className="w-3 h-3" />
+                        </p>
+                      </div>
+                    </div>
+                    <Button variant="ghost" size="icon" className="rounded-full">
+                      <MoreHorizontal className="w-5 h-5" />
+                    </Button>
+                  </div>
+
+                  {/* Caption (LinkedIn Style) */}
+                  <div className="px-4 pb-3">
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                      {variation.caption}
                     </p>
                   </div>
-                  <div className="absolute top-6 right-6 px-4 py-2 bg-white/95 backdrop-blur rounded-full text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2 shadow-lg">
-                    <Globe className="w-4 h-4" />
-                    {variation.platform}
+
+                  {/* Main Media with Overlay */}
+                  <div className="aspect-square bg-muted relative group">
+                    <img 
+                      src={`https://picsum.photos/seed/${variation.textOverlay.length}/800/800`} 
+                      alt="Background Preview" 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center p-8 text-center">
+                      <p className="text-white font-headline font-bold text-3xl leading-tight drop-shadow-xl">
+                        {variation.textOverlay}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Interactions Bar */}
+                  <div className="p-4 flex flex-col gap-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <Heart className="w-6 h-6 hover:text-red-500 cursor-pointer transition-colors" />
+                        <MessageCircle className="w-6 h-6 hover:text-primary cursor-pointer transition-colors" />
+                        <Send className="w-6 h-6 hover:text-primary cursor-pointer transition-colors" />
+                      </div>
+                      <Bookmark className="w-6 h-6 hover:text-primary cursor-pointer transition-colors" />
+                    </div>
+                    
+                    <div className="flex items-center justify-between pt-2 border-t">
+                      <div className="flex items-center gap-2">
+                        <div className="flex -space-x-2">
+                          {[1, 2, 3].map((i) => (
+                            <Avatar key={i} className="w-5 h-5 border-2 border-white">
+                              <AvatarImage src={`https://picsum.photos/seed/${i + 50}/100`} />
+                            </Avatar>
+                          ))}
+                        </div>
+                        <p className="text-xs text-muted-foreground font-medium">
+                          Liked by <span className="text-foreground font-bold">jordan_ai</span> and <span className="text-foreground font-bold">1,204 others</span>
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-accent">
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span className="text-[10px] font-black uppercase tracking-tighter">AI Reviewed</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <CardContent className="p-8 space-y-4">
-                  <div className="flex items-center gap-2 text-accent">
-                    <CheckCircle2 className="w-5 h-5" />
-                    <span className="text-xs font-bold uppercase tracking-wider">AI Reviewed & Optimized</span>
-                  </div>
-                  <p className="text-lg text-muted-foreground italic leading-relaxed">
-                    "{variation.caption}"
-                  </p>
-                </CardContent>
-              </Card>
-            )}
+              )}
+            </div>
 
-            <div className="space-y-6">
+            {/* Iteration Controls */}
+            <div className="lg:col-span-2 space-y-6">
               <Card className="shadow-xl border-primary/20 rounded-3xl bg-white overflow-hidden">
                 <CardHeader className="py-6 border-b bg-primary/5">
-                  <CardTitle className="text-xl font-headline">Refine with Agent</CardTitle>
-                  <CardDescription>Suggest iterative improvements to this singular post.</CardDescription>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle className="text-xl font-headline">Refine with Agent</CardTitle>
+                      <CardDescription>Iterate based on wall appearance.</CardDescription>
+                    </div>
+                    <div className="p-2 bg-white rounded-xl shadow-sm">
+                      {variation?.platform === 'Both' ? <Globe className="w-5 h-5 text-primary" /> : 
+                       variation?.platform === 'Instagram' ? <Instagram className="w-5 h-5 text-pink-500" /> : 
+                       <Linkedin className="w-5 h-5 text-blue-600" />}
+                    </div>
+                  </div>
                 </CardHeader>
                 <CardContent className="p-8 space-y-6">
                   <div className="space-y-3">
                     <Label className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Iterative Feedback</Label>
                     <Textarea 
-                      placeholder="e.g. Make the caption shorter and more punchy. Use more energetic emojis." 
-                      className="min-h-[120px] rounded-2xl border-primary/10 focus-visible:ring-primary text-md"
+                      placeholder="e.g. Make the text overlay more readable against the dark background. Use more professional hashtags." 
+                      className="min-h-[140px] rounded-2xl border-primary/10 focus-visible:ring-primary text-md"
                       value={feedback}
                       onChange={(e) => setFeedback(e.target.value)}
                     />
@@ -258,15 +327,25 @@ export default function CreatePage() {
                     ) : (
                       <RefreshCcw className="w-5 h-5 mr-2" />
                     )}
-                    Apply Feedback
+                    Improve Selection
                   </Button>
                 </CardContent>
                 <CardFooter className="py-6 bg-muted/10 border-t flex flex-col gap-3">
                    <Button className="w-full rounded-xl h-12 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20">
-                     <CheckCircle2 className="w-4 h-4 mr-2" /> Approve & Export to Library
+                     <Send className="w-4 h-4 mr-2" /> Schedule to All Platforms
+                   </Button>
+                   <Button variant="ghost" className="w-full rounded-xl h-12 text-muted-foreground">
+                     Save as Draft
                    </Button>
                 </CardFooter>
               </Card>
+
+              <div className="p-6 bg-primary/5 rounded-3xl border border-dashed border-primary/30">
+                <h4 className="text-xs font-bold uppercase tracking-widest text-primary mb-2">Platform Context</h4>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Your post is being previewed as a unified cross-platform feed item. LinkedIn and Instagram specific styling is applied during final export.
+                </p>
+              </div>
             </div>
           </div>
         </div>
