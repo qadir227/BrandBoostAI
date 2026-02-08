@@ -80,11 +80,11 @@ export default function Home() {
                     fill
                     unoptimized
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    data-ai-hint="social media"
+                    data-ai-hint="perfume ad"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
                     <div className="space-y-1">
-                      <p className="text-xl font-headline font-semibold italic">"Generate a high-impact social campaign for our mission..."</p>
+                      <p className="text-xl font-headline font-semibold italic">"Generate a premium social ad for our new fragrance..."</p>
                       <p className="text-sm opacity-80 mt-2 flex items-center gap-2">
                         <Sparkles className="w-4 h-4 text-accent" />
                         Brand-Aware Post Ready
