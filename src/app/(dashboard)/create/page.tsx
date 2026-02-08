@@ -11,18 +11,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { 
-  Plus, 
   Sparkles, 
   Instagram, 
   Linkedin, 
   Loader2, 
   CheckCircle2, 
   RefreshCcw, 
-  MessageSquare,
-  Image as ImageIcon,
-  Edit3,
-  Globe,
-  X
+  Globe
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -267,9 +262,6 @@ export default function CreatePage() {
                   </Button>
                 </CardContent>
                 <CardFooter className="py-6 bg-muted/10 border-t flex flex-col gap-3">
-                   <Button variant="outline" className="w-full rounded-xl h-12">
-                     <ImageIcon className="w-4 h-4 mr-2" /> Swap Background Image
-                   </Button>
                    <Button className="w-full rounded-xl h-12 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20">
                      <CheckCircle2 className="w-4 h-4 mr-2" /> Approve & Export to Library
                    </Button>
