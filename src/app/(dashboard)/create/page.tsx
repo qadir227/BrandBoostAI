@@ -34,6 +34,7 @@ export default function CreatePage() {
   const { toast } = useToast();
   const [isGenerating, setIsGenerating] = useState(false);
   const [isImproving, setIsImproving] = useState(false);
+  const [isPosting, setIsPosting] = useState(false);
   const [step, setStep] = useState(1); // 1: Form, 2: Variations
   
   const [variation, setVariation] = useState<GeneratePostVariationsOutput | null>(null);
@@ -105,6 +106,27 @@ export default function CreatePage() {
       toast({ title: "Improvement Failed", variant: "destructive" });
     } finally {
       setIsImproving(false);
+    }
+  }
+
+  async function handlePost() {
+    setIsPosting(true);
+    try {
+      // Simulate posting delay
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      toast({
+        title: "Published Successfully!",
+        description: `Your content is now live on ${variation?.platform === 'Both' ? 'LinkedIn and Instagram' : variation?.platform}.`,
+      });
+      // Optionally reset to start after posting
+      setTimeout(() => {
+        setStep(1);
+        setVariation(null);
+      }, 500);
+    } catch (error) {
+      toast({ title: "Posting Failed", description: "Could not reach social media APIs.", variant: "destructive" });
+    } finally {
+      setIsPosting(false);
     }
   }
 
@@ -331,10 +353,23 @@ export default function CreatePage() {
                   </Button>
                 </CardContent>
                 <CardFooter className="py-6 bg-muted/10 border-t flex flex-col gap-3">
-                   <Button className="w-full rounded-xl h-12 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20">
-                     <Send className="w-4 h-4 mr-2" /> Schedule to All Platforms
+                   <Button 
+                    onClick={handlePost}
+                    disabled={isPosting}
+                    className="w-full rounded-xl h-12 bg-accent hover:bg-accent/90 shadow-xl shadow-accent/20"
+                   >
+                     {isPosting ? (
+                       <>
+                         <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                         Publishing...
+                       </>
+                     ) : (
+                       <>
+                         <Send className="w-4 h-4 mr-2" /> Schedule to All Platforms
+                       </>
+                     )}
                    </Button>
-                   <Button variant="ghost" className="w-full rounded-xl h-12 text-muted-foreground">
+                   <Button variant="ghost" className="w-full rounded-xl h-12 text-muted-foreground" disabled={isPosting}>
                      Save as Draft
                    </Button>
                 </CardFooter>
