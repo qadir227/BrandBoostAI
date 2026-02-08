@@ -12,7 +12,8 @@ import {
   Sparkles, 
   ChevronRight,
   Menu,
-  X
+  X,
+  Link2
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -27,6 +28,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { name: 'Brand DNA', href: '/brand', icon: Palette },
     { name: 'Create Post', href: '/create', icon: PlusCircle },
     { name: 'Content Library', href: '/library', icon: Library },
+    { name: 'Integration', href: '/integration', icon: Link2 },
   ];
 
   return (
