@@ -19,16 +19,16 @@ export default function Home() {
           </div>
           <span className="font-headline font-bold text-2xl tracking-tight text-primary">BrandBoost AI</span>
         </Link>
-        <nav className="ml-auto flex gap-6 sm:gap-10">
+        <nav className="ml-auto flex items-center gap-4 sm:gap-6">
           <Link className="text-sm font-medium hover:text-primary transition-colors" href="#features">
             Features
           </Link>
-          <Link className="text-sm font-medium hover:text-primary transition-colors" href="/dashboard">
-            Dashboard
+          <Link className="text-sm font-medium hover:text-primary transition-colors" href="/login">
+            Sign In
           </Link>
-          <Link className="text-sm font-medium hover:text-primary transition-colors" href="/brand">
-            Brand DNA
-          </Link>
+          <Button asChild size="sm" className="rounded-full px-5 shadow-sm">
+            <Link href="/register">Get Started Free</Link>
+          </Button>
         </nav>
       </header>
 
@@ -49,12 +49,12 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button asChild size="lg" className="h-14 px-8 rounded-full text-lg shadow-lg hover:shadow-primary/25 transition-all">
-                  <Link href="/create">
-                    Start Creating <ArrowRight className="ml-2 w-5 h-5" />
+                  <Link href="/register">
+                    Start for Free <ArrowRight className="ml-2 w-5 h-5" />
                   </Link>
                 </Button>
-                <Button variant="outline" size="lg" className="h-14 px-8 rounded-full text-lg">
-                  View Demo
+                <Button variant="outline" asChild size="lg" className="h-14 px-8 rounded-full text-lg">
+                  <Link href="/login">Sign In</Link>
                 </Button>
               </div>
               <div className="flex items-center gap-6 text-sm text-muted-foreground pt-4">
